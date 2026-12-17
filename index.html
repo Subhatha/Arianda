@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bunberry • A tiny picnic</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="./activities.css" />
+    <script src="./activities.js" defer></script>
+    <link rel="stylesheet" href="./notes.css" />
+    <script src="./notes.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <svg width="0" height="0" class="svg-defs">
+        <defs>
+          <pattern
+            id="check"
+            width="50"
+            height="50"
+            patternUnits="userSpaceOnUse"
+          >
+            <rect width="50" height="50" fill="#fff5df" />
+            <path d="M0 0H25V50H0ZM0 0" fill="#ff798c" opacity=".47" />
+            <rect width="50" height="25" fill="#ff798c" opacity=".47" />
+          </pattern>
+          <g
+            id="berry"
+            stroke="#743e36"
+            stroke-width="2.4"
+            stroke-linejoin="round"
+          >
+            <path fill="#ff6978" d="M24 13C-6 2 6 41 23 45C38 46 57 4 24 13Z" />
+            <path
+              fill="#a2d579"
+              d="M23 10Q12 2 9 10L16 13L12 19L23 16Q30 25 31 16L40 16Q39 9 29 10L31 4Q23 1 23 10Z"
+            />
+            <path
+              stroke="#fff1a7"
+              stroke-linecap="round"
+              d="M15 24v2m9-3v2m9 0v2m-13 5v2m8-1v2"
+            />
+          </g>
+          <g id="bow" fill="#ff91ad" stroke="#743e36" stroke-width="2.5">
+            <path d="M24 22Q1 -4 3 26Q3 45 24 30Q46 45 45 21Q45 4 24 22Z" />
+            <path d="M13 22l9 4m13-4-10 4" />
+            <rect x="18" y="18" width="13" height="14" rx="6" fill="#ff708c" />
+          </g>
+          <path
+            id="star"
+            d="M0 -15Q2 -2 12 0Q2 2 0 15Q-2 2 -12 0Q-2 -2 0 -15"
+            fill="#fffad0"
+          />
+        </defs>
+      </svg>
+      <svg id="world"></svg>
+      <header>
+        <div>
+          <svg width="36" height="40" viewBox="0 0 48 48" class="logo">
+            <use href="#berry" /></svg
+          ><b>Bunberry</b>
+        </div>
+        <div>
+          <button id="scene" aria-label="Change scenery">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="5" fill="#ffcf60" />
+              <path
+                d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+              /></svg
+            >Scene
+          </button>
+          <button id="sound" aria-label="Sound" aria-pressed="false">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M2 9H6L12 4V20L6 15H2Z" />
+              <path id="waves" d="M16 10l5 5m0-5-5 5" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <button id="bun" aria-label="Pet the bunny">
+        <svg
+          viewBox="0 0 300 300"
+          fill="#fff9eb"
+          stroke="#683e33"
+          stroke-width="4.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <ellipse
+            cx="150"
+            cy="289"
+            rx="109"
+            ry="15"
+            stroke="none"
+            fill="#95453636"
+          />
+          <circle cx="232" cy="246" r="25" />
+          <path d="M98 188C45 252 63 292 150 291S254 251 202 188Z" />
+          <ellipse
+            cx="150"
+            cy="257"
+            rx="43"
+            ry="29"
+            fill="#ffe5ce"
+            stroke="none"
+          />
+          <ellipse
+            cx="82"
+            cy="268"
+            rx="30"
+            ry="25"
+            transform="rotate(32 82 268)"
+          />
+          <ellipse
+            cx="218"
+            cy="268"
+            rx="30"
+            ry="25"
+            transform="rotate(-32 218 268)"
+          />
+          <path d="M65 261l4 4m5-10 3 5m158 1-4 4m-5-10-3 5" stroke-width="3" />
+          <path
+            d="M82 106C17 -12 110 -26 125 86Q150 81 175 86C190 -26 283 -12 218 106C300 187 237 225 150 225S0 187 82 106Z"
+          />
+          <g fill="#ffc2be" stroke="none">
+            <ellipse
+              cx="92"
+              cy="62"
+              rx="11"
+              ry="34"
+              transform="rotate(-18 92 62)"
+            />
+            <ellipse
+              cx="208"
+              cy="62"
+              rx="11"
+              ry="34"
+              transform="rotate(18 208 62)"
+            />
+            <ellipse cx="84" cy="180" rx="21" ry="12" />
+            <ellipse cx="216" cy="180" rx="21" ry="12" />
+          </g>
+          <path
+            stroke="#ff9499"
+            stroke-width="3"
+            d="M78 178l-2 5m11-5-2 5m129-5-2 5m11-5-2 5"
+          />
+          <g id="eyes" fill="#58362e" stroke="none">
+            <ellipse cx="105" cy="163" rx="8" ry="11" />
+            <ellipse cx="195" cy="163" rx="8" ry="11" />
+            <g fill="white">
+              <circle cx="103" cy="159" r="3" />
+              <circle cx="193" cy="159" r="3" />
+            </g>
+          </g>
+          <path d="M139 176q5 9 11 0q6 9 11 0" fill="none" stroke-width="3.5" />
+          <path d="M146 171h8l-4 4Z" stroke-width="3" fill="#683e33" />
+          <g id="hat"></g>
+          <path d="M97 224q29-13 33 11t-32 10m105-21q-29-13-33 11t32 10" />
+          <g id="food"></g></svg
+        ><span id="speech" aria-live="polite">Pet me!</span>
+      </button>
+      <nav aria-label="Picnic activities">
+        <button id="feed">
+          <svg viewBox="0 0 48 48"><use href="#berry" /></svg>Snack
+        </button>
+        <button id="dress">
+          <svg viewBox="0 0 48 48"><use href="#bow" /></svg>Dress up
+        </button>
+        <button id="play" aria-pressed="false">
+          <svg viewBox="0 0 48 48" stroke="#673e39" stroke-width="2.4">
+            <circle cx="18" cy="28" r="14" fill="#92dafa" />
+            <circle cx="34" cy="12" r="8" fill="#c6abff" />
+            <circle cx="39" cy="34" r="5" fill="#ffb5d7" />
+            <path
+              stroke="white"
+              stroke-width="4"
+              stroke-linecap="round"
+              d="M10 26q1-5 6-6m15-9 2-2"
+            /></svg
+          >Bubbles
+        </button>
+        <button id="surprise">
+          <svg
+            viewBox="0 0 48 48"
+            fill="#ffd46a"
+            stroke="#673e39"
+            stroke-width="2.4"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M23 19Q3 16 11 6Q19 1 23 19Q31 0 38 8Q43 17 23 19Z"
+              fill="#ff8893"
+            />
+            <rect x="7" y="22" width="34" height="22" rx="4" />
+            <rect x="4" y="16" width="40" height="10" rx="3" />
+            <path fill="#ff8893" d="M20 16h8v28h-8Z" /></svg
+          >Surprise
+        </button>
+        <button id="games" aria-haspopup="dialog">
+          <svg
+            viewBox="0 0 48 48"
+            stroke="#673e39"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <path
+              fill="#c6adff"
+              d="M12 12Q24 15 36 12C45 12 49 40 41 41Q37 43 30 34H18Q11 43 7 41C-1 40 3 12 12 12Z"
+            />
+            <path d="M10 23h10m-5-5v10" />
+            <circle cx="31" cy="25" r="3" fill="#ff94b1" />
+            <circle cx="37" cy="19" r="3" fill="#ffdf72" /></svg
+          >Games
+        </button>
+      </nav>
+      <div id="fx"></div>
+    </main>
+    <aside id="mail" aria-label="Notes from Subhatha">
+      <button
+        id="mailbox"
+        aria-label="Get a note from Subhatha"
+        title="Notes from Subhatha"
+      >
+        <svg
+          width="26"
+          height="24"
+          viewBox="0 0 32 28"
+          stroke="#764535"
+          stroke-width="2"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="2" y="4" width="28" height="21" rx="5" fill="#ffb5c5" />
+          <path d="M3 7l13 10L29 7" fill="#ffebea" />
+          <path d="M16 20C3 11 14 8 16 12C18 8 29 11 16 20Z" fill="#ff788d" />
+        </svg>
+      </button>
+      <div id="letter" hidden>
+        <button id="readNote">
+          <span id="sender">From Subhatha</span>
+          <span id="noteText"></span>
+          <small id="noteHint">Tap for a surprise ✦</small>
+        </button>
+        <button id="dismissNote" aria-label="Dismiss note">×</button>
+      </div>
+      <span id="announcement" role="status" aria-atomic="true"></span>
+    </aside>
+    <dialog id="club" aria-labelledby="activityTitle">
+      <div class="bar">
+        <button id="back" aria-label="All games">←</button>
+        <h2 id="activityTitle">Playroom</h2>
+        <button id="closeClub" aria-label="Close">×</button>
+      </div>
+      <section id="activities">
+        <button data-room="garden"><span>🌷</span>Tiny garden</button>
+        <button data-room="pairs"><span>🍒</span>Find pairs</button>
+        <button data-room="paint"><span>🎨</span>Doodle pad</button>
+        <button data-room="music"><span>🎵</span>Music box</button>
+        <button data-room="piano"><span>🎹</span>Play piano</button>
+      </section>
+      <section id="garden" hidden>
+        <p id="gardenHint" aria-live="polite">
+          Plant a seed, then tap it to help it grow.
+        </p>
+        <div class="tiles"></div>
+        <p id="bouquet"></p>
+      </section>
+      <section id="pairs" hidden>
+        <p id="matchHint" aria-live="polite">
+          Turn over two cards to find a pair.
+        </p>
+        <div class="tiles"></div>
+        <button id="shuffle">New cards</button>
+      </section>
+      <section id="paint" hidden>
+        <p>Draw with a finger or mouse.</p>
+        <canvas width="840" height="660" aria-label="Drawing area"></canvas>
+        <div class="row" id="palette"></div>
+        <div class="row">
+          <button id="undo">Undo</button><button id="clearArt">Clear</button
+          ><button id="download">Save PNG</button>
+        </div>
+      </section>
+      <section id="piano" hidden>
+        <div class="row song-controls">
+          <select id="song" aria-label="Choose a piano song"></select>
+          <button id="demo">▶ Play</button>
+        </div>
+        <div id="keyboard" role="group" aria-label="Piano from C4 to C6">
+          <div id="lowerKeys"></div>
+          <div id="upperKeys"></div>
+        </div>
+        <p>Tap a note to hear it. The number tells you which octave to play.</p>
+        <div id="score" aria-label="Song notes"></div>
+      </section>
+      <section id="music" hidden>
+        <p>Tap squares to make a looping tune.</p>
+        <div id="notes"></div>
+        <div class="row">
+          <button id="listen">Play with sound</button
+          ><button id="remix">Remix</button>
+        </div>
+      </section>
+    </dialog>
+  </body>
+</html>

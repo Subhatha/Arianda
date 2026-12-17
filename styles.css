@@ -1,0 +1,281 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #624039;
+  font:
+    bold 16px "Trebuchet MS",
+    sans-serif;
+  overflow: hidden;
+  background: #ffedd9;
+}
+main {
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --sky: #96dafa;
+  --air: #fff4db;
+  --far: #a8d999;
+  --grass: #d6ed97;
+  --leaf: #83bf78;
+  --bush: #91ce81;
+  background: linear-gradient(var(--sky), var(--air) 58%);
+}
+.sunset {
+  --sky: #f69fb9;
+  --air: #ffe5ac;
+  --far: #cbad95;
+  --grass: #f9d99b;
+  --leaf: #d39579;
+  --bush: #eba586;
+}
+.night {
+  --sky: #373569;
+  --air: #bf9cdb;
+  --far: #787db1;
+  --grass: #9296c7;
+  --leaf: #625e99;
+  --bush: #7775ac;
+  color: #fff4db;
+}
+svg {
+  display: block;
+  overflow: visible;
+}
+#world,
+#fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+header,
+nav,
+button,
+header div {
+  display: flex;
+  align-items: center;
+}
+header {
+  z-index: 2;
+  position: relative;
+  justify-content: space-between;
+  padding: clamp(16px, 3vw, 42px);
+  pointer-events: none;
+}
+header div {
+  gap: 10px;
+}
+header b {
+  font: 900 clamp(24px, 3vw, 36px) Georgia;
+  letter-spacing: -1.6px;
+}
+button {
+  color: #624039;
+  cursor: pointer;
+  pointer-events: auto;
+  font: inherit;
+  border: 0;
+  background: none;
+  justify-content: center;
+  transition: transform 0.18s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:hover {
+  transform: translateY(-4px);
+}
+button:active {
+  transform: scale(0.94);
+}
+button:focus-visible {
+  outline: 3px solid #995298;
+}
+header button,
+nav,
+#speech {
+  background: #fffcf0;
+  border: 2px solid #764535;
+  box-shadow:
+    0 4px #764535,
+    0 8px 14px #75363622;
+  border-radius: 40px;
+}
+header button {
+  height: 48px;
+  min-width: 48px;
+  gap: 8px;
+}
+#scene {
+  padding: 0 17px;
+}
+nav {
+  z-index: 2;
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 12px;
+  gap: 4px;
+  border-radius: 34px;
+}
+nav button {
+  flex-direction: column;
+  gap: 5px;
+  width: clamp(74px, 10vw, 112px);
+  padding: 7px 0;
+  border-radius: 24px;
+  font-size: 15px;
+}
+nav button:hover,
+nav button[aria-pressed="true"] {
+  background: #ffded9;
+}
+nav svg {
+  width: 44px;
+  height: 44px;
+}
+#bun {
+  position: absolute;
+  width: min(78vw, 47vh, 410px);
+  bottom: 31%;
+  left: 50%;
+  translate: -50%;
+  padding: 0;
+}
+#bun svg {
+  width: 100%;
+  animation: breathe 3s ease-in-out infinite;
+  transform-origin: bottom;
+}
+#speech {
+  position: absolute;
+  bottom: 83%;
+  left: 75%;
+  white-space: nowrap;
+  padding: 10px 17px;
+  rotate: 7deg;
+  font-size: 16px;
+  box-shadow: 0 3px #764535;
+}
+#speech:after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 16px;
+  width: 12px;
+  height: 12px;
+  transform: skew(-22deg) rotate(45deg);
+  background: #fffcf0;
+  border: solid #764535;
+  border-width: 0 2px 2px 0;
+}
+#eyes {
+  transform-origin: 150px 163px;
+  animation: blink 5s infinite;
+}
+@keyframes blink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.012, 0.98);
+  }
+}
+@keyframes bob {
+  50% {
+    translate: 0 -9px;
+  }
+}
+.float {
+  animation: bob 4s infinite ease-in-out;
+}
+#fx {
+  z-index: 3;
+}
+.pop,
+.bubble {
+  position: absolute;
+  translate: -50% -50%;
+}
+.bubble {
+  width: 60px;
+  height: 60px;
+  border-radius: 100%;
+  background:
+    radial-gradient(circle at 30% 23%, white 6%, transparent 10%),
+    linear-gradient(145deg, #fff8, #9af5 45%, #ffc3eeaa 80%, #fff);
+  border: 2px solid white;
+  box-shadow:
+    inset 0 0 8px white,
+    0 3px 4px #58365826;
+}
+@media (max-width: 600px) {
+  header button {
+    height: 42px;
+    min-width: 42px;
+  }
+  #scene {
+    padding: 0 11px;
+  }
+  header div {
+    gap: 6px;
+  }
+  #speech {
+    left: 68%;
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  nav {
+    gap: 0;
+    padding: 7px;
+  }
+  nav button {
+    width: 21vw;
+    font-size: 13px;
+  }
+  nav svg {
+    width: 37px;
+    height: 37px;
+  }
+}
+@media (max-height: 520px) {
+  nav {
+    bottom: 3%;
+    padding: 3px;
+  }
+  nav svg {
+    width: 28px;
+    height: 28px;
+  }
+  nav button {
+    font-size: 12px;
+    gap: 1px;
+  }
+  #bun {
+    bottom: 30%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.svg-defs {
+  position: absolute;
+}
+.logo {
+  rotate: -15deg;
+}

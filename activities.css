@@ -1,0 +1,332 @@
+﻿@media (max-width: 600px) {
+  nav button {
+    width: 18vw;
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+}
+#games {
+  background: #eee5ff;
+}
+#club {
+  width: min(94vw, 480px);
+  max-height: 92dvh;
+  background: #fffaec;
+  color: #624039;
+  border: 3px solid #764535;
+  border-radius: 28px;
+  box-shadow: 0 6px #764535;
+  padding: clamp(12px, 4vw, 24px);
+  text-align: center;
+}
+#club::backdrop {
+  background: #41243f55;
+  backdrop-filter: blur(4px);
+}
+.bar,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.bar {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+#club h2 {
+  font: 900 28px Georgia;
+  margin: 0;
+}
+#club p {
+  font-size: 15px;
+  margin: 12px auto;
+}
+#club button {
+  padding: 10px;
+  background: #ffe0de;
+  border-radius: 16px;
+  border: 2px solid #784835;
+  margin: 0;
+  box-shadow: 0 2px #784835;
+}
+#club button:hover {
+  transform: translateY(-2px);
+}
+#club .bar button {
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+#club #shuffle,
+.row {
+  margin: 16px auto 4px;
+}
+#activities,
+.tiles,
+#notes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+#activities button {
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 2px;
+}
+#activities span {
+  font-size: 46px;
+}
+#activities button:first-child {
+  background: #cfedb1;
+}
+#activities button:nth-child(3) {
+  background: #ffe3a2;
+}
+#activities button:nth-child(4) {
+  background: #dbd1ff;
+}
+#activities [data-room="piano"] {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  background: #bde8f7;
+  padding: 8px;
+}
+#keyboard {
+  display: flex;
+  position: relative;
+  border: 7px solid #864951;
+  border-top: 15px solid #864951;
+  border-radius: 16px;
+  background: #864951;
+  height: clamp(150px, 26vh, 196px);
+  margin-bottom: 20px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#club #keyboard button {
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  padding: 0 0 10px;
+  background: linear-gradient(#ffe9d9, white 60%);
+  border-radius: 4px 4px 9px 9px;
+  border: 1px solid #75454a;
+  box-shadow: inset 0 -5px #f4d0bd;
+  transform: none;
+  touch-action: none;
+}
+#keyboard small {
+  font-size: 11px;
+  opacity: 0.78;
+}
+#club #keyboard .sharp {
+  position: absolute;
+  top: 0;
+  width: 65%;
+  max-width: 34px;
+  translate: -50% 0;
+  height: 53%;
+  background: #584056;
+  box-shadow: inset 0 -5px #342235;
+  color: white;
+  font-size: 12px;
+  z-index: 1;
+}
+#club #keyboard button.struck {
+  background: #ffacc6;
+  box-shadow: inset 0 -2px #c96887;
+  color: #582337;
+}
+#club:has(#piano:not([hidden])) {
+  width: min(96vw, 830px);
+}
+#keyboard > div {
+  position: relative;
+  display: flex;
+}
+#lowerKeys {
+  flex: 7;
+}
+#upperKeys {
+  flex: 8;
+}
+#club #keyboard #lowerKeys .sharp {
+  width: 9.6%;
+}
+#club #keyboard #upperKeys .sharp {
+  width: 8.4%;
+}
+#club #keyboard .struck {
+  animation: keyGlow 0.2s ease-out;
+}
+@keyframes keyGlow {
+  from {
+    transform: translateY(3px);
+    background: #ffd878;
+  }
+  to {
+    transform: none;
+  }
+}
+#club .song-controls {
+  margin: 0 auto 16px;
+}
+#song {
+  font: inherit;
+  min-width: 0;
+  color: inherit;
+  background: #fff;
+  border: 2px solid #784835;
+  border-radius: 14px;
+  padding: 8px;
+}
+#club #demo {
+  width: 94px;
+  flex-shrink: 0;
+  background: #caebb0;
+}
+#score {
+  position: relative;
+  overflow: auto;
+  max-height: 169px;
+  padding: 2px 0;
+}
+#score > div {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px 0;
+}
+#club #score button {
+  border: 0;
+  background: #f6e5d7;
+  box-shadow: none;
+  padding: 0;
+  width: min(9vw, 48px);
+  height: 35px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+#club #score button.current {
+  background: #ffc25a;
+  transform: translateY(-2px);
+  box-shadow: 0 2px #b55555;
+}
+@media (max-width: 680px) {
+  #keyboard {
+    flex-direction: column;
+    height: clamp(210px, 34dvh, 290px);
+    gap: 6px;
+    border-top-width: 7px;
+    margin-bottom: 8px;
+  }
+  #keyboard > div {
+    flex: 1;
+  }
+  #keyboard small {
+    display: none;
+  }
+  #club #keyboard .sharp {
+    font-size: 10px;
+  }
+  #club #keyboard button {
+    font-size: 13px;
+  }
+  #club #piano p {
+    font-size: 13px;
+    margin: 8px auto;
+  }
+  #club #score button {
+    font-size: 12px;
+  }
+  #score > div {
+    gap: 2px;
+  }
+  #song {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #club #keyboard .struck {
+    animation: none;
+  }
+}
+#club .tiles {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+#club .tiles button {
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: clamp(25px, 8vw, 40px);
+  background: #ffd3de;
+}
+#club #garden .tiles {
+  grid-template-columns: repeat(3, 1fr);
+  background: #d6edac;
+  padding: 14px;
+  border-radius: 25px;
+}
+#club #garden .tiles button {
+  background: #fff1cc;
+  border-color: #ab7654;
+  box-shadow: 0 3px #ab7654;
+  aspect-ratio: 1.2;
+}
+#club #pairs button:disabled {
+  background: #d5efbc;
+}
+#club #pairs .open {
+  background: white;
+}
+#club canvas {
+  width: 100%;
+  display: block;
+  border-radius: 16px;
+  outline: 2px solid #e3c9b8;
+  touch-action: none;
+  cursor: crosshair;
+}
+#club .row button {
+  font-size: 14px;
+  padding: 9px;
+}
+#club #palette button {
+  width: min(10vw, 40px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: none;
+}
+#palette [aria-pressed="true"] {
+  outline: 3px solid #855aaa;
+  outline-offset: 2px;
+}
+#notes {
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+#club #notes button {
+  background: #f3e8db;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 9px;
+  box-shadow: none;
+  border: 1px solid #bc9987;
+}
+#club #notes button[aria-pressed="true"] {
+  background: var(--note);
+  border: 2px solid #754536;
+}
+#notes .beat {
+  outline: 2px solid #9361c5;
+  outline-offset: 1px;
+}
+
+#club section[hidden] {
+  display: none;
+}
